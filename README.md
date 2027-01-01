@@ -31,6 +31,7 @@ No automated test suite is configured yet.
 - **Auth & route protection** — `src/proxy.ts` (Next.js middleware) guards `/dashboard/**` and `/communities/**`, redirecting unauthenticated users to `/login`. Two Supabase client factories exist — `@/lib/supabase/server` for Server Components/Actions, `@/lib/supabase/client` for Client Components. Use the correct one; mixing them up breaks the session.
 - **Data access** — Server Components query Supabase directly, no API layer. Server Actions (`"use server"`, inline in page files) handle mutations and call `revalidatePath`/`redirect` after.
 - **AI chat** — `src/app/api/chat/route.ts` streams responses from Groq, persisting messages via the service-role Supabase client (`src/lib/supabase/service.ts`), which bypasses RLS — treat any change to that route with care. Capped at 40 messages/user/hour, checked against `chat_messages` directly (DB-backed since this runs as serverless functions, not a single long-lived process — an in-memory counter wouldn't hold up).
+- **Private notes** — `/dashboard/notes` is a personal notebook with autosave and search. RLS limits every note to its owner; there is no sharing. Not end-to-end encrypted: anyone with Supabase project or service-role access can read the table, so never query `notes` with the service client.
 - **Styling** — public pages (`/`, `/login`, `/signup`) use a dark `slate-950` theme; the dashboard uses a light `slate-50` theme. `cn()` from `@/lib/utils` merges Tailwind classes.
 
 ## Database schema and migrations

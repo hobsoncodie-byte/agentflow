@@ -19,6 +19,11 @@ const navItems = [
     description: "Private spaces and updates",
   },
   {
+    href: "/dashboard/notes",
+    label: "Notes",
+    description: "Private notes only you can see",
+  },
+  {
     href: "/dashboard/agents",
     label: "My Agents",
     description: "Build and deploy AI assistants",
