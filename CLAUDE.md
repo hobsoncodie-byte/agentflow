@@ -48,8 +48,6 @@ There are two Supabase client factories — always use the correct one:
 - `/dashboard/communities` — user's community list
 - `/dashboard/communities/[id]` — community detail with posts feed and Server Actions for posting
 - `/dashboard/communities/[id]/members` — member management
-- `/dashboard/notes` — private notes list and search (owner-only via RLS)
-- `/dashboard/notes/[id]` — note editor with autosave
 - `/communities` — browseable community listing (protected)
 - `/create-community` — community creation form (client component, writes directly via browser Supabase client)
 
